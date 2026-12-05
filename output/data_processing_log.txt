@@ -21,4 +21,4 @@ VALIDATION PASS: Disclosure dates within 2018-01-01 to 2025-03-31
 VALIDATION PASS: Assets positive for every firm
 VALIDATION PASS: Each CIK maps to one company name
 VALIDATION PASS: Incident table row count reconciles to raw (disclosures)
-Coverage check: avg 36 disclosures/quarter 2018-2023Q3 vs 14/quarter in 2024 and 2 in 2025 -> recent data is incomplete (collection lag). Robustness test uses a cohort ending 2023.
+Coverage check: avg 36 disclosures/quarter 2018-2023Q3 vs 14/quarter in 2024 and 2 in 2025 -> recent data is incomplete (collection lag). Robustness tests use a 2018-21 cohort and censoring at end-2023.

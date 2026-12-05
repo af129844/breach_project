@@ -1,0 +1,4 @@
+size_tercile,firms,median_assets_$B,repeat_1y_KM,repeat_3y_KM,relative_risk_1y,binom_k,binom_n,binom_p
+Small,199,0.3956,0.0663,0.095,3.0158,12,189,0.0011
+Mid,199,3.7989,0.0964,0.1331,4.3823,19,190,0.0
+Large,200,30.0072,0.137,0.3142,6.2282,26,191,0.0

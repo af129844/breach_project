@@ -12,6 +12,17 @@ Breached U.S. firms – 2nd incident within 1 year: 10.0%; within 3 years: 17.8%
 Relative risk: 4.5x in year 1, 2.8x over 3 years
 Binomial test: 57/570 = 10.0% repeated within 12 months vs 2.20% expected; p = 7.46e-21
 
+=== H1 FOLLOW-UP: REPEAT RISK BY FIRM SIZE (U.S. firms, asset terciles) ===
+  Small (median assets $0.4B, n=199): 1-yr repeat 6.6% = 3.0x baseline; 3-yr 9.5%; binomial 12/189, p = 1.08e-03
+  Mid   (median assets $3.8B, n=199): 1-yr repeat 9.6% = 4.4x baseline; 3-yr 13.3%; binomial 19/190, p = 5.64e-08
+  Large (median assets $30.0B, n=200): 1-yr repeat 13.7% = 6.2x baseline; 3-yr 31.4%; binomial 26/191, p = 1.98e-13
+  Log-rank test across terciles: p = 4.86e-09 (repeat risk rises with size)
+  Repeat rate by year since first breach (events / firm-years at risk):
+    Year 1: 59 / 555 = 10.6% per year (baseline 2.20%)
+    Year 2: 23 / 464 = 5.0% per year (baseline 2.20%)
+    Year 3: 15 / 357 = 4.2% per year (baseline 2.20%)
+    Year 4: 6 / 266 = 2.3% per year (baseline 2.20%)
+
 === H2: COX MODEL – DRIVERS OF TIME TO 2ND INCIDENT ===
 Sample: n = 689 firms (0 dropped due to missing financials), 119 repeat breaches | Concordance = 0.736
 
@@ -32,10 +43,30 @@ Sample: n = 689 firms (0 dropped due to missing financials), 119 repeat breaches
   ind_Tech_and_Telecom               HR  1.06 (95% CI 0.67-1.67)  p=0.8111 
 
 === HYPOTHESIS 2 DECISION (alpha = 0.05) ===
-Decision: REJECT H0,2 for significant predictors: log_assets, us_firm, first_year, ind_Financial_Services
+Decision: REJECT H0,2 for: log_assets, ind_Financial_Services
+          FAIL TO REJECT for: is_subsidiary, big4, sec_disclosed
+Significant controls (not part of H2): us_firm, first_year
+
+=== H2: UNIVARIATE LOG-RANK TESTS (3-year repeat probability by group, no controls) ===
+  Firm size (asset tercile)  chi2 =  39.56, p = 0.0000 | Small: 9.6%; Mid: 10.9%; Large: 29.1%
+  Industry sector            chi2 =   2.64, p = 0.7547 | Financial Services: 17.1%; Healthcare & Pharma: 11.9%; Industrial, Energy & Transport: 17.5%; Other Services: 11.7%; Retail & Consumer: 20.8%; Tech & Telecom: 16.8%
+  Subsidiary breach          chi2 =   2.39, p = 0.1218 | 0: 14.8%; 1: 20.2%
+  Big 4 auditor              chi2 =  10.73, p = 0.0011 | 0: 6.8%; 1: 18.8%
+  Disclosed to SEC           chi2 =  15.81, p = 0.0001 | 0: 20.6%; 1: 8.0%
+  Note: Big 4 and SEC disclosure differ on their own but not in the Cox model -> they proxy for firm size.
+
+Joint test of industry (5 dummies): LR chi2 = 9.01, p = 0.109 -> industry as a whole is NOT significant; only Financial Services differs from the reference group
+Proportional-hazards check: smallest p = 0.097 (personal_info) -> assumption holds for every covariate
 
 === ROBUSTNESS ===
 (a) 2018-21 cohort, 2-yr window (ends before data gap): 17.0% of U.S. firms repeated vs 4.4% baseline (3.9x); logit odds ratio for 10x assets = 2.36 (p = 4.29e-06)
 (b) Without the 30-day merge: 18.1% of firms have 2+ disclosures (vs 17.3% with merge)
 (c) If listed universe = 2,133: baseline 4.40%/yr -> year-1 relative risk 2.3x
 (c) If listed universe = 8,532: baseline 1.10%/yr -> year-1 relative risk 9.1x
+(d) Follow-up censored at 2023-12-31: 1-yr repeat 10.5% (4.8x baseline), 3-yr 20.4% (3.2x); binomial 50/462, p = 6.0e-20
+(e) 60-day merge window: 1-yr repeat 8.7% (3.9x baseline), 3-yr 16.7% (2.6x); binomial 50/570, p = 3.6e-16
+(e) 90-day merge window: 1-yr repeat 7.5% (3.4x baseline), 3-yr 15.9% (2.5x); binomial 43/570, p = 6.0e-12
+(e) 180-day merge window: 1-yr repeat 4.3% (2.0x baseline), 3-yr 12.8% (2.0x); binomial 25/570, p = 1.1e-03
+(f) 21 of 119 second incidents began or were discovered before the first was disclosed (possible same event). Not counting them as repeats: 1-yr repeat 6.8% (3.1x baseline), 3-yr 14.7% (2.3x); binomial 37/570, p = 9.8e-09
+(g) Cox, no penalty (n = 689, 119 events): log_assets HR 2.11 (p = 0.000); us_firm HR 4.40 (p = 0.000); ind_Financial_Services HR 0.48 (p = 0.018); big4 HR 1.02 (p = 0.965); sec_disclosed HR 0.66 (p = 0.147); first_year HR 0.83 (p = 0.003)
+(g) Cox, no penalty, censored at end-2023 (n = 641, 111 events): log_assets HR 2.21 (p = 0.000); us_firm HR 4.09 (p = 0.001); ind_Financial_Services HR 0.45 (p = 0.013); big4 HR 1.00 (p = 0.991); sec_disclosed HR 0.57 (p = 0.075); first_year HR 0.89 (p = 0.122)
