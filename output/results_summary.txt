@@ -1,0 +1,41 @@
+=== DESCRIPTIVE STATISTICS ===
+Disclosures: 926 | Incidents: 896 | Firms: 689 (598 U.S.) | Jan 2018 - Feb 2025
+Firms breached 2+ times: 119 of 689 (17.3%)
+Those repeat firms account for 36.4% of all incidents (concentration of risk).
+Median assets: $7.2B | Loss-making at breach: 30.7% | Big 4 auditor: 83.0% | Disclosed via SEC filing: 31.5%
+Records lost (where disclosed, n=307): median 12,867; Cost (where disclosed, n=112): median $2.8M, max $5.1B
+Median days from discovery to disclosure (n=561): 39
+
+=== H1: REPEAT RISK vs. BASELINE ===
+Baseline: 94 U.S. firms/year disclose a first breach / 4,266 U.S. listed companies = 2.20% per year (6.5% over 3 years)
+Breached U.S. firms – 2nd incident within 1 year: 10.0%; within 3 years: 17.8% (Kaplan–Meier)
+Relative risk: 4.5x in year 1, 2.8x over 3 years
+Binomial test: 57/570 = 10.0% repeated within 12 months vs 2.20% expected; p = 7.46e-21
+
+=== H2: COX MODEL – DRIVERS OF TIME TO 2ND INCIDENT ===
+Sample: n = 689 firms (0 dropped due to missing financials), 119 repeat breaches | Concordance = 0.736
+
+  log_assets                         HR  1.95 (95% CI 1.54-2.48)  p=0.0000 ***
+  roa_w                              HR  2.08 (95% CI 0.50-8.58)  p=0.3119 
+  big4                               HR  1.09 (95% CI 0.56-2.11)  p=0.7963 
+  us_firm                            HR  3.62 (95% CI 1.75-7.49)  p=0.0005 ***
+  is_subsidiary                      HR  1.10 (95% CI 0.75-1.62)  p=0.6263 
+  sec_disclosed                      HR  0.68 (95% CI 0.41-1.13)  p=0.1326 
+  ransomware                         HR  1.35 (95% CI 0.74-2.48)  p=0.3284 
+  phishing                           HR  0.96 (95% CI 0.57-1.60)  p=0.8705 
+  personal_info                      HR  1.00 (95% CI 0.69-1.44)  p=0.9928 
+  first_year                         HR  0.84 (95% CI 0.75-0.94)  p=0.0028 ***
+  ind_Financial_Services             HR  0.53 (95% CI 0.31-0.94)  p=0.0283 **
+  ind_Healthcare_and_Pharma          HR  1.14 (95% CI 0.60-2.16)  p=0.6908 
+  ind_Other_Services                 HR  0.99 (95% CI 0.43-2.30)  p=0.9835 
+  ind_Retail_and_Consumer            HR  0.97 (95% CI 0.51-1.81)  p=0.9144 
+  ind_Tech_and_Telecom               HR  1.06 (95% CI 0.67-1.67)  p=0.8111 
+
+=== HYPOTHESIS 2 DECISION (alpha = 0.05) ===
+Decision: REJECT H0,2 for significant predictors: log_assets, us_firm, first_year, ind_Financial_Services
+
+=== ROBUSTNESS ===
+(a) 2018-21 cohort, 2-yr window (ends before data gap): 17.0% of U.S. firms repeated vs 4.4% baseline (3.9x); logit odds ratio for 10x assets = 2.36 (p = 4.29e-06)
+(b) Without the 30-day merge: 18.1% of firms have 2+ disclosures (vs 17.3% with merge)
+(c) If listed universe = 2,133: baseline 4.40%/yr -> year-1 relative risk 2.3x
+(c) If listed universe = 8,532: baseline 1.10%/yr -> year-1 relative risk 9.1x

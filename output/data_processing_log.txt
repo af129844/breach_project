@@ -1,0 +1,24 @@
+Loaded 926 rows x 76 columns from 'data/Data Breach Database.csv'.
+'Perpetrator' is 100% missing -> reported descriptively only, not imputed or modeled.
+'Disruption' is 94% missing -> reported descriptively only, not imputed or modeled.
+'Cost ($)' is 88% missing -> reported descriptively only, not imputed or modeled.
+'Breach Stage' is 87% missing -> reported descriptively only, not imputed or modeled.
+'Materiality' is 86% missing -> reported descriptively only, not imputed or modeled.
+'Number of Impacted Users' is 98% missing -> reported descriptively only, not imputed or modeled.
+'Number of Records Lost' is 67% missing -> kept with a 'records_disclosed' flag; not imputed (imputing breach size would invent data).
+3 rows had negative revenue (data error) -> set to missing. Revenue is not used in models.
+Revenue missing for 16 rows -> left missing (models use Assets, which is 100% complete).
+Type of Attack is pipe-delimited; 12 rows list 2+ types. Created one dummy per type and a 'primary attack' (priority: Ransomware > Phishing > Malware > Misconfiguration > Unauthorized Access).
+ROA = Net income / Assets; winsorized at 1st/99th percentile (15 rows with |ROA| > 100%).
+Financials are the database's latest figures as of 'Financials Date' (not always the breach date) -> treated as approximate firm size/profitability; noted as a limitation.
+30 disclosures came within 30 days of an earlier disclosure by the same firm (e.g., several subsidiaries reporting one event) -> merged. 926 disclosures = 896 incidents.
+VALIDATION PASS: Breach Key is unique
+VALIDATION PASS: No fully duplicated rows
+VALIDATION PASS: Every row has a company ID (CIK) and disclosure date
+VALIDATION PASS: Discovery date never after disclosure date
+VALIDATION PASS: Breach start never after breach end
+VALIDATION PASS: Disclosure dates within 2018-01-01 to 2025-03-31
+VALIDATION PASS: Assets positive for every firm
+VALIDATION PASS: Each CIK maps to one company name
+VALIDATION PASS: Incident table row count reconciles to raw (disclosures)
+Coverage check: avg 36 disclosures/quarter 2018-2023Q3 vs 14/quarter in 2024 and 2 in 2025 -> recent data is incomplete (collection lag). Robustness test uses a cohort ending 2023.
