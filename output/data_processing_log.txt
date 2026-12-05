@@ -1,4 +1,5 @@
 Loaded 926 rows x 76 columns from 'data/Data Breach Database.csv'.
+Data profile of 926 rows x 76 columns written to 'output/profile_raw.html'.
 'Perpetrator' is 100% missing -> reported descriptively only, not imputed or modeled.
 'Disruption' is 94% missing -> reported descriptively only, not imputed or modeled.
 'Cost ($)' is 88% missing -> reported descriptively only, not imputed or modeled.
@@ -12,6 +13,7 @@ Type of Attack is pipe-delimited; 12 rows list 2+ types. Created one dummy per t
 ROA = Net income / Assets; winsorized at 1st/99th percentile (15 rows with |ROA| > 100%).
 Financials are the database's latest figures as of 'Financials Date' (not always the breach date) -> treated as approximate firm size/profitability; noted as a limitation.
 30 disclosures came within 30 days of an earlier disclosure by the same firm (e.g., several subsidiaries reporting one event) -> merged. 926 disclosures = 896 incidents.
+Data profile of 926 rows x 98 columns written to 'output/profile_transformed.html'.
 VALIDATION PASS: Breach Key is unique
 VALIDATION PASS: No fully duplicated rows
 VALIDATION PASS: Every row has a company ID (CIK) and disclosure date
